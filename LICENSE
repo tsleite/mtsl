@@ -1,0 +1,88 @@
+LICENÇA DE USO DO MTSL
+
+Copyright (c) 2026 Tiago Silva Leite. Todos os direitos reservados.
+
+Esta licença vale para o mtsl a partir da versão 0.27.0.
+
+1. O QUE ESTA LICENÇA PERMITE
+
+O autor concede a você uma licença não exclusiva e intransferível para:
+
+  a) AVALIAÇÃO: instalar e usar o mtsl com todos os recursos, sem custo, por
+     30 (trinta) dias corridos, uma única vez em cada computador, contados do
+     primeiro uso. Reinstalar o programa ou apagar os dados dele não dá
+     direito a uma nova avaliação;
+  b) MODO GRATUITO: terminada a avaliação, continuar usando sem custo o
+     conjunto reduzido de recursos que o próprio programa indica em
+     Ajuda > Licença;
+  c) VERSÃO COMPLETA: usar todos os recursos enquanto houver uma chave de
+     licença válida, emitida pelo autor, nas condições da chave (computador,
+     titular e validade);
+  d) guardar cópias dos arquivos oficiais de instalação para uso próprio ou da
+     sua organização, e indicar o mtsl pelo endereço oficial de download.
+
+Em qualquer modo, você continua podendo ver, copiar, exportar e fazer backup
+dos dados que guardou no programa.
+
+Para contar a avaliação e conferir a licença, o mtsl grava no próprio
+computador a data do primeiro uso e um código calculado a partir do
+identificador da máquina (em pastas do usuário e do sistema e, no Windows,
+no registro). Esses registros não contêm dados pessoais nem o conteúdo que
+você guarda no programa, não são enviados a lugar nenhum e podem permanecer
+depois da desinstalação.
+
+O autor pode cancelar uma chave de licença em caso de descumprimento desta
+licença, fraude ou estorno do pagamento. O cancelamento passa a valer nas
+versões do mtsl publicadas depois dele.
+
+2. O QUE ESTA LICENÇA NÃO PERMITE
+
+Sem autorização prévia e por escrito do autor, você não pode:
+
+  a) modificar, adaptar ou traduzir o mtsl, nem criar programas derivados dele;
+  b) descompilar, desmontar, desofuscar ou fazer engenharia reversa do mtsl,
+     salvo na medida em que a lei aplicável permita expressamente, apesar desta
+     restrição;
+  c) redistribuir, publicar, vender, alugar ou sublicenciar o mtsl ou qualquer
+     parte dele, alterado ou não, fora do endereço oficial;
+  d) retirar ou alterar avisos de autoria, de licença ou de marca;
+  e) burlar, desativar ou contornar a avaliação, o modo gratuito ou a
+     conferência da chave de licença, inclusive apagando ou alterando os
+     registros da avaliação ou a data do computador, nem criar, divulgar ou
+     usar chaves que não tenham sido emitidas pelo autor;
+  f) repassar, publicar ou revender a sua chave de licença;
+  g) usar o nome "mtsl", a logo ou a identidade visual do programa em outro
+     produto, ou de forma que sugira vínculo com o autor.
+
+3. COMPONENTES DE TERCEIROS
+
+O mtsl acompanha componentes de terceiros (Electron, Chromium, bibliotecas e
+fontes), cada um sob a sua própria licença, listada em "Sobre o mtsl". Esta
+licença não restringe os direitos que aquelas licenças dão a você sobre esses
+componentes.
+
+4. SEUS DADOS
+
+Os dados que você cadastra no mtsl ficam no seu computador e são seus. O autor
+não tem acesso a eles.
+
+5. SEM GARANTIA
+
+O mtsl é fornecido "no estado em que se encontra", sem garantia de qualquer
+tipo, expressa ou implícita, inclusive de adequação a um fim específico. Na
+máxima extensão permitida pela lei, o autor não responde por danos decorrentes
+do uso ou da impossibilidade de uso do programa.
+
+6. ENCERRAMENTO
+
+Esta licença termina automaticamente se você descumprir qualquer condição
+dela. Nesse caso, você deve parar de usar o mtsl e apagar as cópias que tiver.
+
+7. LEI APLICÁVEL
+
+Esta licença é regida pelas leis da República Federativa do Brasil, em
+especial a Lei nº 9.609/1998 (Lei do Software) e a Lei nº 9.610/1998 (Lei de
+Direitos Autorais).
+
+Contato para autorizações: contato.tsl@pm.me
+Endereço oficial: https://tsleite.github.io/mtsl/

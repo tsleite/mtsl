@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mtsl: terminal, RDP, arquivos, banco de dados, APIs e as senhas da equipe em uma janela</title>
+<meta name="description" content="mtsl reúne SSH, RDP, VNC, SFTP, IDE de banco de dados, cliente de API, gerenciador de senhas e perfis de acesso para a equipe em um só aplicativo para Windows. 30 dias com tudo liberado, sem cadastro.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://tsleite.github.io/mtsl/">
+<meta property="og:url" content="https://tsleite.github.io/mtsl/">
+<meta property="og:image" content="https://tsleite.github.io/mtsl/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="mtsl: tudo o que você administra, em uma janela">
+<meta property="og:description" content="mtsl reúne SSH, RDP, VNC, SFTP, IDE de banco de dados, cliente de API, gerenciador de senhas e perfis de acesso para a equipe em um só aplicativo para Windows. 30 dias com tudo liberado, sem cadastro.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#171c23">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script src="config.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="mtsl, início da página"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 338" role="img" aria-label="mtsl"><g fill="none" stroke="currentColor" stroke-width="64"><path d="M32 330V94"/><path d="M32 194A68 68 0 0 1 168 194V330"/><path d="M168 194A68 68 0 0 1 304 194V204"/></g><rect x="272" y="218" width="64" height="112" class="mark-cur"/><path fill="currentColor" d="M469.99361824604773 335.37381404174573Q446.38621637988587 335.37381404174573 431.6147845070774 327.5822038910647Q416.84335263426885 319.79059374038366 410.03646138293465 305.3662147014146Q403.22957013160044 290.9418356624455 403.22957013160044 271.3905009746099V143.0872744826257H370.025722935711V94.16899343075292H405.1672897191835L417.5918232399327 26.485359410859587H467.2898134796171V94.16899343075292H515.3705641356999V143.0872744826257H467.2898134796171V261.42988640443195Q467.2898134796171 273.56225947704894 472.58963271574004 280.008896233461Q477.88945195186295 286.45553298987295 491.43299187338107 286.45553298987295H515.3705641356999V327.90653907732445Q510.01853614989 329.87927599672577 501.978422750445 331.5860506285979Q493.938309351 333.29282526047 485.433249016075 334.3333196511079Q476.92818868115006 335.37381404174573 469.99361824604773 335.37381404174573Z M663.9764119730502 335.37381404174573Q638.9625360092582 335.37381404174573 618.1468048588827 330.320487798052Q597.3310737085071 325.26716155435827 582.1212095014284 315.83689277945706Q566.9113452943498 306.40662400455585 558.59592607804 292.88017658026894Q550.2805068617301 279.353729155982 550.2805068617301 262.04377569622966Q550.2805068617301 259.99940417998204 550.455736363183 258.25681224968673Q550.6309658646358 256.5142203193914 550.8124314367884 255.25565350146178H613.7199353522549Q613.6225765183483 256.18790644011415 613.5805231492252 257.2533251012073Q613.5384697801021 258.3187437623004 613.5384697801021 259.2143794359247Q613.9021808786681 270.23765287883367 621.1618340835398 277.0390071569177Q628.4214872884116 283.8403614350017 640.2149723301123 286.8239915049732Q652.008457371813 289.80762157494473 665.3922800345936 289.80762157494473Q677.1008163982369 289.80762157494473 688.4429850262754 287.769486129397Q699.7851536543138 285.73135068384926 707.364535522755 280.5717424762769Q714.9439173911961 275.41213426870456 714.9439173911961 266.13260267513755Q714.9439173911961 255.31883808444528 705.5557358309032 249.81849397054435Q696.1675542706104 244.3181498566434 680.4071711712363 240.87385984367393Q664.6467880718621 237.42956983070445 645.5239473839185 233.40156836708763Q628.978096512961 229.83149781399027 613.0844622699992 225.02817469054878Q597.1908280270375 220.22485156710732 584.463437396729 212.4978503858568Q571.7360467664205 204.7708492046063 564.0666585419842 192.43131398905837Q556.3972703175481 180.09177877351047 556.3972703175481 161.66500780568856Q556.3972703175481 142.59802037624524 564.7870635730717 128.91267258256843Q573.1768568285954 115.22732478889162 588.0985635101681 106.39751813714825Q603.0202701917409 97.56771148540489 623.2191900745515 93.27762473726634Q643.418109957362 88.98753798912779 667.0363632119357 88.98753798912779Q689.0712748580459 88.98753798912779 708.0061814089428 93.26594215258248Q726.9410879598397 97.54434631603718 741.3725334583469 105.85934708150107Q755.803978956854 114.17434784696496 763.9270299705879 126.4850713791612Q772.0500809843219 138.79579491135743 772.0500809843219 154.50997464593493Q772.0500809843219 157.0029439532553 771.9169048519921 159.59989814231244Q771.7837287196623 162.1968523313696 771.6022631475097 162.99434921682672H709.1558291645158V160.0145857399736Q709.1558291645158 151.68989230016604 703.4864935683796 146.09920537731904Q697.8171579722434 140.50851845447207 688.0053433898051 137.4349451551401Q678.1935288073668 134.36137185580816 665.0620663840132 134.36137185580816Q657.0060826616902 134.36137185580816 648.9384191106348 135.5595670696454Q640.8707555595793 136.75776228348263 634.4015955736108 139.2927849599261Q627.9324355876423 141.82780763636956 623.9834966838246 145.70550386898884Q620.0345577800069 149.58320010160813 620.0345577800069 155.2926611420778Q620.0345577800069 163.46546909637198 627.5558839977579 168.02734421326494Q635.0772102155088 172.5892193301579 647.6529990965093 175.58569150631524Q660.2287879775099 178.58216368247255 675.0463835240768 182.03151023229566Q692.8110657457609 185.8951963758559 711.1131925930108 190.12841855812343Q729.4153194402608 194.36164074039098 744.7653884966867 201.6322489587813Q760.1154575531125 208.9028571771716 769.4815073357134 222.18670748329706Q778.8475571183144 235.47055778942251 778.8475571183144 257.7018524453581Q778.8475571183144 279.33266382470754 770.2759083135078 294.3602855949746Q761.7042595087012 309.3879073652416 746.2385556902559 318.35050017218435Q730.7728518718108 327.31309297912713 709.7694190785826 331.34345351043646Q688.7659862853544 335.37381404174573 663.9764119730502 335.37381404174573Z M829.0311289923919 330.0V5.948879578760511H893.0913723404086V330.0Z"/></svg></a>
+  <nav class="strip" aria-label="Seções da página">
+    <a href="#tudo-em-um">Tudo em um</a>
+    <a href="#busca">Busca</a>
+    <a href="#terminal">Terminal</a>
+    <a href="#servidor">Servidor</a>
+    <a href="#banco">Banco de dados</a>
+    <a href="#apis">APIs</a>
+    <a href="#senhas">Senhas</a>
+    <a href="#equipe">Equipe</a>
+    <a href="#seguranca">Segurança</a>
+    <a href="#temas">Temas</a>
+    <a href="#planos">Planos</a>
+    <a href="#baixar">Baixar</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="btn btn-primary top-cta" href="#baixar">Baixar</a>
+</header>
+<main id="conteudo">
+<section class="band hero" id="inicio" aria-labelledby="titulo">
+  <div class="wrap">
+    <a class="eyebrow" href="#senhas"><b>Novo na 0.29</b><span>Gerenciador de senhas, equipe com perfis de acesso e auditoria</span></a>
+    <h1 id="titulo" class="ask">Quantas janelas você abre para cuidar de um servidor?</h1>
+    <div class="hero-text">
+      <div class="hero-main">
+        <p class="answer">No mtsl, uma só<span class="cur" aria-hidden="true"></span></p>
+        <p class="lead">Tudo o que você administra, em uma janela: terminal, área de trabalho remota, arquivos, banco de dados, APIs e as senhas da equipe, com a mesma busca e o mesmo cofre. Para Windows.</p>
+      </div>
+      <div class="hero-side">
+        <p class="actions">
+          <a class="btn btn-primary btn-big" href="#baixar"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>Baixar e testar por 30 dias</a>
+          <a class="btn btn-ghost btn-big" href="#tudo-em-um">Ver o que ele faz</a>
+        </p>
+        <p class="meta">30 dias com tudo liberado, sem cadastro e sem cartão. Windows 10 e 11, 64 bits. Versão <span data-versao>0.29.0</span>.</p>
+      </div>
+    </div>
+    <div class="window">
+      <div class="win-bar">
+        <div class="finder">
+          <div class="finder-field">
+            <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="busca-demo" type="text" role="combobox" aria-expanded="false" aria-controls="busca-lista" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Experimente: digite senha, banco, zbx…" aria-label="Demonstração da busca do mtsl. Digite e tecle Enter para trocar a tela mostrada abaixo.">
+            <kbd>Ctrl+Shift+K</kbd>
+          </div>
+          <div class="finder-pop" id="busca-pop" hidden>
+            <ul class="finder-list" id="busca-lista" role="listbox" aria-label="Resultados da busca"></ul>
+            <p class="finder-keys" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> escolher</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> fechar</span><span class="finder-demo">demonstração</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="win-tabs" role="tablist" aria-label="Telas do mtsl">
+        <button type="button" role="tab" id="aba-inicio" aria-controls="tela" aria-selected="true" tabindex="0" data-img="img/tela-inicio.webp" data-titulo="Início." data-legenda="Comece pela busca no topo, como no programa. Aqui ela é uma demonstração: digite e a tela abaixo troca." data-alt="Tela inicial do mtsl na versão 0.29: a lista de sessões em pastas à esquerda, as favoritas em cartões e o convite para começar pela busca no topo."><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 4l8 7.5M6.5 9.8V20h11V9.8"/></svg>Início</button>
+        <button type="button" role="tab" id="aba-terminal" aria-controls="tela" aria-selected="false" tabindex="-1" data-img="img/tela-terminal.webp" data-titulo="Terminal." data-legenda="SSH com a lista de sessões ao lado; erros e avisos aparecem em destaque na saída." data-alt="Janela do mtsl com a lista de sessões em pastas à esquerda e um terminal SSH aberto, mostrando um registro com erros e avisos coloridos."><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></svg>Terminal</button>
+        <button type="button" role="tab" id="aba-arquivos" aria-controls="tela" aria-selected="false" tabindex="-1" data-img="img/tela-arquivos.webp" data-titulo="Arquivos." data-legenda="O painel de arquivos acompanha a pasta em que o terminal está." data-alt="Painel de arquivos do servidor ao lado do terminal, listando a mesma pasta em que o terminal está."><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.5.7l1 1.1a2 2 0 0 0 1.5.7h5.4a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7z"/></svg>Arquivos</button>
+        <button type="button" role="tab" id="aba-editor" aria-controls="tela" aria-selected="false" tabindex="-1" data-img="img/tela-editor.webp" data-titulo="Editor." data-legenda="Abra um arquivo do servidor, edite com realce e salve de volta." data-alt="Editor de código do mtsl com um arquivo nginx.conf aberto direto do servidor, com realce de sintaxe e o botão Salvar no servidor."><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 8v8M17 11c0 3-4 3-7 4"/></svg>Editor</button>
+        <button type="button" role="tab" id="aba-multi" aria-controls="tela" aria-selected="false" tabindex="-1" data-img="img/tela-multi.webp" data-titulo="Multi-exec." data-legenda="O que você digita vai para todas as abas conectadas." data-alt="Quatro terminais lado a lado com o aviso de que o multi-exec está ligado e o mesmo comando executado nos quatro servidores."><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M12 4.5v15M3.5 12h17"/></svg>Multi-exec</button>
+        <button type="button" role="tab" id="aba-banco" aria-controls="tela" aria-selected="false" tabindex="-1" data-img="img/tela-banco.webp" data-titulo="Banco de dados." data-legenda="Consulta, resultado e árvore de objetos na mesma aba." data-alt="IDE de banco de dados do mtsl: árvore de esquemas e tabelas, um script SQL e a grade com o resultado da consulta."><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.6"/><path d="M5 5.5v13c0 1.44 3.13 2.6 7 2.6s7-1.16 7-2.6v-13"/><path d="M5 12c0 1.44 3.13 2.6 7 2.6s7-1.16 7-2.6"/></svg>Banco de dados</button>
+        <button type="button" role="tab" id="aba-apis" aria-controls="tela" aria-selected="false" tabindex="-1" data-img="img/api.webp" data-titulo="APIs." data-legenda="Coleções, ambientes com variáveis e a resposta formatada, com os tokens no cofre." data-alt="Cliente de API do mtsl com a coleção, a requisição e a resposta formatada."><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5C5 4.5 4.5 5.2 4.5 6.5v3.2c0 1-.6 1.8-1.7 2.3 1.1.5 1.7 1.3 1.7 2.3v3.2c0 1.3.5 2 2 2M17.5 4.5c1.5 0 2 .7 2 2v3.2c0 1 .6 1.8 1.7 2.3-1.1.5-1.7 1.3-1.7 2.3v3.2c0 1.3-.5 2-2 2"/><path d="M9 8.6h6M13.2 6.7l1.9 1.9-1.9 1.9M15 15.4H9M10.8 13.5l-1.9 1.9 1.9 1.9"/></svg>APIs</button>
+        <button type="button" role="tab" id="aba-senhas" aria-controls="tela" aria-selected="false" tabindex="-1" data-img="img/tela-senhas.webp" data-titulo="Senhas." data-legenda="Cofres e subcofres, código de 2 fatores e cópia por um clique, com cada item cifrado à parte." data-alt="Gerenciador de senhas do mtsl: cofres e categorias à esquerda, a lista de itens no meio e um login aberto com usuário, senha oculta e código de 2 fatores."><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16.5 6.5L19 9M13.5 9.5l1.8 1.8"/></svg>Senhas</button>
+        <button type="button" role="tab" id="aba-equipe" aria-controls="tela" aria-selected="false" tabindex="-1" data-img="img/tela-equipe.webp" data-titulo="Equipe." data-legenda="Uma matriz diz quem edita, quem só lê e quem não vê cada cofre e cada pasta de sessões." data-alt="Tela Organização do mtsl com a matriz Quem acessa o quê: perfis nas colunas, cofres de senhas e pastas de sessões nas linhas, com casas de Edição e Leitura."><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.2"/><path d="M15.5 14.2c2.8-.2 5 1.5 5 4.3"/></svg>Equipe</button>
+        <button type="button" role="tab" id="aba-auditoria" aria-controls="tela" aria-selected="false" tabindex="-1" data-img="img/auditoria.webp" data-titulo="Auditoria." data-legenda="Quem fez o quê, quando e onde, com a integridade do registro conferida." data-alt="Tela Auditoria do mtsl com o selo Registro íntegro, contadores por área e a linha do tempo de eventos."><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Auditoria</button>
+      </div>
+      <div class="win-body" role="tabpanel" id="tela" aria-labelledby="aba-inicio">
+        <button class="zoom" type="button" data-zoom aria-label="Ampliar a tela mostrada"><img src="img/tela-inicio.webp" width="1920" height="1200" alt="Tela inicial do mtsl na versão 0.29: a lista de sessões em pastas à esquerda, as favoritas em cartões e o convite para começar pela busca no topo." fetchpriority="high"></button>
+      </div>
+    </div>
+    <p class="win-cap" aria-live="polite"><b>Início.</b> Comece pela busca no topo, como no programa. Aqui ela é uma demonstração: digite e a tela abaixo troca.</p>
+    <ul class="stats" aria-label="O mtsl em números"><li><b>16</b><span>tipos de sessão, de SSH a banco de dados</span></li><li><b>9</b><span>terminais lado a lado na mesma tela</span></li><li><b>17</b><span>temas, claros e escuros</span></li><li><b>6</b><span>idiomas nos menus e na tela de Senhas</span></li><li><b>0</b><span>servidores do mtsl: os dados ficam com você</span></li></ul>
+  </div>
+</section>
+<section class="band paper" id="tudo-em-um">
+  <div class="wrap">
+  <ul class="tapes" aria-label="Programas que saem da sua barra de tarefas">
+    <li>Cliente SSH</li><li>Área de trabalho remota</li><li>Cliente de arquivos</li><li>IDE de banco de dados</li><li>Cliente de API</li><li>Gerenciador de senhas</li>
+  </ul>
+  <div class="split">
+    <div class="text">
+      <h2>Um app no lugar de vários.</h2>
+      <p class="lead">Em vez de um programa para o terminal, outro para a área de trabalho remota, outro para os arquivos, outro para o banco e mais um para as senhas, o mtsl reúne tudo nas mesmas abas, com a mesma busca e o mesmo cofre.</p>
+      <ul class="pillars"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></svg><div><b>Terminal</b><span>SSH, Telnet, Mosh, serial, WSL e shell local</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="11.5" rx="2"/><path d="M9 20h6M12 16v4"/></svg><div><b>Área de trabalho remota</b><span>RDP e VNC dentro da aba</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.5.7l1 1.1a2 2 0 0 0 1.5.7h5.4a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7z"/></svg><div><b>Arquivos</b><span>SFTP, FTP e S3, com arrastar e soltar</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.6"/><path d="M5 5.5v13c0 1.44 3.13 2.6 7 2.6s7-1.16 7-2.6v-13"/><path d="M5 12c0 1.44 3.13 2.6 7 2.6s7-1.16 7-2.6"/></svg><div><b>Banco de dados</b><span>IDE de SQL com painel para DBA</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 8v8M17 11c0 3-4 3-7 4"/></svg><div><b>Editor de código</b><span>Arquivos locais e do servidor</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5C5 4.5 4.5 5.2 4.5 6.5v3.2c0 1-.6 1.8-1.7 2.3 1.1.5 1.7 1.3 1.7 2.3v3.2c0 1.3.5 2 2 2M17.5 4.5c1.5 0 2 .7 2 2v3.2c0 1 .6 1.8 1.7 2.3-1.1.5-1.7 1.3-1.7 2.3v3.2c0 1.3-.5 2-2 2"/><path d="M9 8.6h6M13.2 6.7l1.9 1.9-1.9 1.9M15 15.4H9M10.8 13.5l-1.9 1.9 1.9 1.9"/></svg><div><b>APIs</b><span>Coleções, ambientes e importação de cURL e Postman</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 0 1 16 0v8M9 20v-7.5a3 3 0 0 1 6 0V20M2.5 20h19"/></svg><div><b>Túneis</b><span>Encaminhamento de portas e SOCKS</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16.5 6.5L19 9M13.5 9.5l1.8 1.8"/></svg><div><b>Gerenciador de senhas</b><span>Cofres, código de 2 fatores e monitor de segurança</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.2"/><path d="M15.5 14.2c2.8-.2 5 1.5 5 4.3"/></svg><div><b>Equipe e perfis</b><span>Cada pessoa vê só o que você liberar</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Auditoria</b><span>Quem fez o quê, com integridade conferida</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5H17a4 4 0 0 0 .6-7.95 5.5 5.5 0 0 0-10.6-1.3A4.65 4.65 0 0 0 7.5 18.5z"/></svg><div><b>Backup</b><span>Cifrado, na nuvem que você já usa</span></div></li></ul>
+    </div>
+    <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Janela Nova sessão do mtsl, com os tipos de sessão em cartões agrupados por terminal, área de trabalho, arquivos e dados."><img src="img/tipos.webp" width="1568" height="1608" alt="Janela Nova sessão do mtsl, com os tipos de sessão em cartões agrupados por terminal, área de trabalho, arquivos e dados." loading="lazy" decoding="async"></button><figcaption>16 tipos de sessão, escolhidos numa janela só.</figcaption></figure>
+  </div>
+  </div>
+</section>
+<section class="band" id="busca">
+  <div class="wrap">
+  <div class="head">
+    <h2>Ache qualquer servidor em segundos.</h2>
+    <p class="lead">Digite um pedaço do nome e tecle Enter. A mesma busca encontra sessões, ações, macros e comandos.</p>
+  </div>
+  <figure class="shot below"><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Busca do mtsl aberta sobre a janela, com sessões encontradas pelo trecho digitado."><img src="img/busca.webp" width="2400" height="783" alt="Busca do mtsl aberta sobre a janela, com sessões encontradas pelo trecho digitado." loading="lazy" decoding="async"></button></figure>
+  <ul class="claims row below"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><div><b><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></b><span>abre a busca de qualquer lugar</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.5.7l1 1.1a2 2 0 0 0 1.5.7h5.4a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7z"/></svg><div><b>Pastas, cores e favoritos</b><span>com ícone por sistema operacional</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4 15.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5"/></svg><div><b>Traga o que você já tem</b><span>importa sessões do MobaXterm, PuTTY, KiTTY, mRemoteNG e do ~/.ssh/config</span></div></li></ul>
+  </div>
+</section>
+<section class="band paper" id="terminal">
+  <div class="wrap">
+  <div class="split flip">
+    <div class="text">
+      <h2>Digite uma vez. Rode em todos.</h2>
+      <p class="lead">O multi-exec envia o que você digita para todas as abas conectadas, lado a lado.</p>
+      <ul class="claims "><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M12 4.5v15M3.5 12h17"/></svg><div><b>Até 9 terminais na tela</b><span>dividida em 2, 4, 6 ou 9</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg><div><b>Macros e biblioteca de comandos</b><span>para Linux, Windows e rede</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 15.5H3L12 4z"/><path d="M12 10v4.5M12 17.2h.01"/></svg><div><b>Erros e avisos em destaque</b><span>na saída do terminal</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg><div><b>Sessão gravada em arquivo</b><span>quando você precisar de registro</span></div></li></ul>
+    </div>
+    <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Quatro terminais lado a lado recebendo o mesmo comando com o multi-exec ligado."><img src="img/tela-multi.webp" width="1920" height="1200" alt="Quatro terminais lado a lado recebendo o mesmo comando com o multi-exec ligado." loading="lazy" decoding="async"></button></figure>
+  </div>
+  </div>
+</section>
+<section class="band" id="servidor">
+  <div class="wrap">
+  <div class="head">
+    <h2>O servidor inteiro ao lado do terminal.</h2>
+    <p class="lead">Arquivos, editor e monitor usam a mesma conexão SSH. Não há agente para instalar.</p>
+  </div>
+  <div class="duo below">
+    <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Painel de arquivos do servidor ao lado do terminal."><img src="img/arquivos.webp" width="2020" height="1180" alt="Painel de arquivos do servidor ao lado do terminal." loading="lazy" decoding="async"></button><figcaption><b>Arquivos</b> acompanham a pasta do terminal; arraste para enviar.</figcaption></figure>
+    <div class="stack">
+      <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Editor com um arquivo de configuração aberto do servidor."><img src="img/editor.webp" width="2190" height="1320" alt="Editor com um arquivo de configuração aberto do servidor." loading="lazy" decoding="async"></button><figcaption><b>Editor</b> com realce: dois cliques, edite e salve no servidor.</figcaption></figure>
+      <div class="with-side">
+        <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Monitor do servidor com gráficos de CPU, memória e rede."><img src="img/monitor.webp" width="880" height="785" alt="Monitor do servidor com gráficos de CPU, memória e rede." loading="lazy" decoding="async"></button></figure>
+        <p class="note"><b>Monitor</b> de CPU, memória, rede, discos e processos, atualizado a cada 5 segundos.</p>
+      </div>
+    </div>
+  </div>
+  <ul class="claims below"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 0 1 16 0v8M9 20v-7.5a3 3 0 0 1 6 0V20M2.5 20h19"/></svg><div><b>Túneis e salto por bastion</b><span>chegue a redes internas passando pelo SSH</span></div></li></ul>
+  </div>
+</section>
+<section class="band paper" id="banco">
+  <div class="wrap">
+  <div class="head">
+    <h2>Uma IDE de banco de dados, na aba ao lado.</h2>
+    <p class="lead">Para PostgreSQL, MySQL/MariaDB e SQLite. O suporte a SQL Server e Oracle está em validação.</p>
+  </div>
+  <div class="trio below">
+    <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: IDE de banco de dados com árvore de objetos, script SQL e grade de resultado."><img src="img/ide.webp" width="2190" height="1560" alt="IDE de banco de dados com árvore de objetos, script SQL e grade de resultado." loading="lazy" decoding="async"></button><figcaption><kbd>Ctrl</kbd>+<kbd>Enter</kbd> roda o comando sob o cursor; o autocompletar conhece suas tabelas e colunas.</figcaption></figure>
+    <div class="stack">
+      <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Plano de execução de uma consulta, com as etapas e os custos."><img src="img/plano.webp" width="1644" height="716" alt="Plano de execução de uma consulta, com as etapas e os custos." loading="lazy" decoding="async"></button><figcaption><b>Plano de execução</b> com as leituras completas em destaque.</figcaption></figure>
+      <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Painel DBA com sessões ativas e tamanhos de tabelas."><img src="img/dba.webp" width="1644" height="716" alt="Painel DBA com sessões ativas e tamanhos de tabelas." loading="lazy" decoding="async"></button><figcaption><b>Painel DBA</b>: sessões, bloqueios, tamanhos e índices.</figcaption></figure>
+    </div>
+  </div>
+  </div>
+</section>
+<section class="band" id="apis">
+  <div class="wrap">
+  <div class="split flip">
+    <div class="text">
+      <h2>Teste suas APIs sem sair do app.</h2>
+      <p class="lead">Coleções, ambientes com variáveis e a resposta formatada, no estilo dos clientes de API que você já conhece.</p>
+      <ul class="claims "><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></svg><div><b>Coleções em cartões</b><span>com cor, categoria e servidor; o assistente traz tudo do Postman de uma vez</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4 15.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5"/></svg><div><b>Importa o que você já tem</b><span>cURL, Postman, Insomnia e OpenAPI</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><div><b>Tokens no cofre</b><span>segredos não ficam em texto no disco</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-7 5 14 2.5-7h4"/></svg><div><b>Linha do tempo de cada chamada</b><span>DNS, conexão, TLS, espera e download</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 0 1 16 0v8M9 20v-7.5a3 3 0 0 1 6 0V20M2.5 20h19"/></svg><div><b>Por dentro do bastion</b><span>envie a requisição por uma sessão SSH</span></div></li></ul>
+    </div>
+    <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Cliente de API do mtsl com a coleção, a requisição e a resposta formatada."><img src="img/api.webp" width="2400" height="1500" alt="Cliente de API do mtsl com a coleção, a requisição e a resposta formatada." loading="lazy" decoding="async"></button></figure>
+  </div>
+  </div>
+</section>
+<section class="band paper" id="senhas">
+  <div class="wrap">
+  <div class="head">
+    <p class="kicker">Novo</p>
+    <h2>As senhas da equipe, no mesmo lugar dos servidores.</h2>
+    <p class="lead">Um gerenciador de senhas completo dentro do mtsl: cofres e subcofres, logins, notas, cartões e identidades, com código de 2 fatores e monitor de segurança. Cada item é cifrado com a própria chave.</p>
+  </div>
+  <div class="below"><figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Gerenciador de senhas do mtsl com cofres, categorias, a lista de itens e um login aberto mostrando usuário, senha oculta e código de 2 fatores."><img src="img/tela-senhas.webp" width="1920" height="1200" alt="Gerenciador de senhas do mtsl com cofres, categorias, a lista de itens e um login aberto mostrando usuário, senha oculta e código de 2 fatores." loading="lazy" decoding="async"></button></figure></div>
+  <ul class="claims row below"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></svg><div><b>Código de 2 fatores ao lado da senha</b><span>copie usuário, senha e código em sequência, sem pegar o celular</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v12a2 2 0 0 0 2 2h4M5 9h6"/><rect x="11" y="6.5" width="8.5" height="5" rx="1"/><rect x="11" y="15.5" width="8.5" height="5" rx="1"/></svg><div><b>Subcofres em até 4 níveis</b><span>Trabalho, Clientes, cada cliente: cada nível com a própria chave</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5H17a4 4 0 0 0 .6-7.95 5.5 5.5 0 0 0-10.6-1.3A4.65 4.65 0 0 0 7.5 18.5z"/></svg><div><b>Sincronização cifrada</b><span>pela sua conta Google Drive ou OneDrive, ou por uma pasta de nuvem</span></div></li></ul>
+  <div class="split flip below">
+    <div class="text">
+      <h3 class="h3-big">A senha certa em três teclas.</h3>
+      <p class="lead"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Espaço</kbd> abre a busca por cima de qualquer aba. Ela tolera letra faltando e copia a senha, o usuário ou o código pelo teclado.</p>
+      <ul class="claims "><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 2.7v6c0 4.5-3 8-7.5 9.8-4.5-1.8-7.5-5.3-7.5-9.8v-6L12 3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Monitor de segurança</b><span>aponta senhas fracas, repetidas e antigas; conferir vazamentos é opcional</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7"/></svg><div><b>Lixeira com prazo</b><span>7, 15 ou 30 dias para desfazer uma exclusão</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4 15.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5"/></svg><div><b>Traga o que você já tem</b><span>importa o CSV do navegador e o arquivo do Bitwarden</span></div></li></ul>
+    </div>
+    <div class="stack">
+      <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Busca rápida de senhas do mtsl aberta sobre a janela, com o item Grafana encontrado pelo trecho digitado e os atalhos de teclado no rodapé."><img src="img/busca-senha.webp" width="1900" height="687" alt="Busca rápida de senhas do mtsl aberta sobre a janela, com o item Grafana encontrado pelo trecho digitado e os atalhos de teclado no rodapé." loading="lazy" decoding="async"></button></figure>
+      <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Monitor de segurança do mtsl com a nota 95 e os cartões de senhas fracas e repetidas."><img src="img/senhas-monitor.webp" width="1820" height="450" alt="Monitor de segurança do mtsl com a nota 95 e os cartões de senhas fracas e repetidas." loading="lazy" decoding="async"></button></figure>
+    </div>
+  </div>
+  </div>
+</section>
+<section class="band" id="equipe">
+  <div class="wrap">
+  <div class="head">
+    <p class="kicker">Novo</p>
+    <h2>Cada pessoa vê só o que você liberar.</h2>
+    <p class="lead">Monte perfis, libere cofres, pastas de sessões e coleções de API, e dê prazo ao acesso de cada um. Quem não tem permissão não recebe a chave: o conteúdo não abre nem com o arquivo em mãos.</p>
+  </div>
+  <div class="below"><figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Matriz Quem acessa o quê do mtsl: quatro perfis nas colunas e, nas linhas, cofres de senhas e pastas de sessões marcados com Edição, Leitura ou sem acesso."><img src="img/tela-equipe.webp" width="1920" height="1200" alt="Matriz Quem acessa o quê do mtsl: quatro perfis nas colunas e, nas linhas, cofres de senhas e pastas de sessões marcados com Edição, Leitura ou sem acesso." loading="lazy" decoding="async"></button><figcaption><b>Quem acessa o quê.</b> Clique em uma casa para mudar: edição, leitura ou nada.</figcaption></figure></div>
+  <ul class="claims row below"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16.5 6.5L19 9M13.5 9.5l1.8 1.8"/></svg><div><b>Chave por cofre</b><span>X25519 e AES-256-GCM, entregue só a quem tem permissão</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3"/></svg><div><b>Alterações assinadas</b><span>Ed25519: só o dono muda as regras, e a leitura não grava</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><div><b>Acesso com validade</b><span>venceu o prazo, a pessoa sai e as chaves são trocadas sozinhas</span></div></li></ul>
+  <div class="split below">
+    <div class="text">
+      <h3 class="h3-big">Sem servidor para manter.</h3>
+      <p class="lead">A equipe sincroniza por uma pasta compartilhada, na nuvem ou na rede. Nela só existe um arquivo cifrado.</p>
+      <ul class="claims "><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.2"/><path d="M15.5 14.2c2.8-.2 5 1.5 5 4.3"/></svg><div><b>Identidade por pessoa</b><span>as chaves nascem no computador de cada um; a impressão digital confirma quem é quem</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><div><b>Bloqueio de recursos por perfil</b><span>Cliente de API, Túneis, Bancos de dados, Pacotes, Backup e exportação</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-2.5zM9 12l2 2 4-4.5"/></svg><div><b>Tirar um acesso troca a chave</b><span>o que a pessoa via deixa de abrir na sincronização seguinte</span></div></li></ul>
+    </div>
+    <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Lista de pessoas da organização no mtsl, cada uma com perfil, validade do acesso e impressão digital, ao lado do cartão Minha identidade."><img src="img/pessoas.webp" width="2000" height="586" alt="Lista de pessoas da organização no mtsl, cada uma com perfil, validade do acesso e impressão digital, ao lado do cartão Minha identidade." loading="lazy" decoding="async"></button><figcaption><b>Pessoas.</b> Perfil, validade e impressão digital de cada identidade.</figcaption></figure>
+  </div>
+  </div>
+</section>
+<section class="band paper" id="seguranca">
+  <div class="wrap">
+  <div class="split">
+    <div class="text">
+      <h2>Suas senhas ficam com você.</h2>
+      <p class="lead">Nada vai para servidores do mtsl: ele não tem servidores, conta nem telemetria. O cofre fica no seu computador, cifrado.</p>
+      <ul class="claims "><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><div><b>Argon2id + AES-256-GCM</b><span>a senha mestra não é gravada em lugar nenhum</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 5.6A8 8 0 0 1 19.6 12M4.6 9.2a8 8 0 0 0-.6 3v1.6"/><path d="M8 18.8a12 12 0 0 0 .6-4.6V12a3.4 3.4 0 0 1 6.8 0v1.4M12 12v2.2a14 14 0 0 1-1.6 6.4M15.4 16.4a16 16 0 0 1-.8 3.4M18.8 14.6a18 18 0 0 1-.3 2.4"/></svg><div><b>Windows Hello, se você quiser</b><span>recurso opcional, em validação</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5H17a4 4 0 0 0 .6-7.95 5.5 5.5 0 0 0-10.6-1.3A4.65 4.65 0 0 0 7.5 18.5z"/></svg><div><b>Backup cifrado na sua nuvem</b><span>OneDrive, Google Drive, Dropbox e outras</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-2.5zM9 12l2 2 4-4.5"/></svg><div><b>Tranca sozinho</b><span>ao bloquear a tela ou após um tempo sem uso</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/></svg><div><b>Chave fora de vista na memória</b><span>a chave do cofre não fica inteira na memória e cada senha é decifrada só na hora do uso</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Auditoria em primeiro plano</b><span>linha do tempo de quem fez o quê, encadeada: alteração no arquivo é detectada</span></div></li></ul>
+    </div>
+    <div class="stack">
+      <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Tela Auditoria do mtsl com o selo Registro íntegro, contadores por área e a linha do tempo de eventos, incluindo uma senha mestra recusada em destaque."><img src="img/auditoria.webp" width="1920" height="1200" alt="Tela Auditoria do mtsl com o selo Registro íntegro, contadores por área e a linha do tempo de eventos, incluindo uma senha mestra recusada em destaque." loading="lazy" decoding="async"></button><figcaption><b>Auditoria.</b> O registro guarda nomes e destinos; nunca senhas nem o que foi digitado.</figcaption></figure>
+      <div class="pair">
+        <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Janela do cofre de senhas do mtsl."><img src="img/cofre.webp" width="1160" height="760" alt="Janela do cofre de senhas do mtsl." loading="lazy" decoding="async"></button></figure>
+        <figure class="shot "><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Gerador de senhas do mtsl."><img src="img/gerador.webp" width="1160" height="688" alt="Gerador de senhas do mtsl." loading="lazy" decoding="async"></button></figure>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+<section class="band" id="temas">
+  <div class="wrap">
+  <div class="split even">
+    <div class="text">
+      <h2>Com a sua cara.</h2>
+      <p class="lead">17 temas, claros e escuros, e uma cor de destaque à sua escolha. Veja quatro deles:</p>
+      <div class="swatches" role="group" aria-label="Tema mostrado na imagem">
+        <button type="button" aria-pressed="true" data-img="img/tema-aurora.webp" data-alt="Janela do mtsl com o tema Aurora."><span class="sw sw-aurora" aria-hidden="true"></span>Aurora</button><button type="button" aria-pressed="false" data-img="img/tema-papel.webp" data-alt="Janela do mtsl com o tema Papel."><span class="sw sw-papel" aria-hidden="true"></span>Papel</button><button type="button" aria-pressed="false" data-img="img/tema-oceano.webp" data-alt="Janela do mtsl com o tema Oceano."><span class="sw sw-oceano" aria-hidden="true"></span>Oceano</button><button type="button" aria-pressed="false" data-img="img/tema-synthwave.webp" data-alt="Janela do mtsl com o tema Synthwave."><span class="sw sw-synthwave" aria-hidden="true"></span>Synthwave</button>
+      </div>
+      <ul class="claims "><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l1.8 4.7L18.5 10.5l-4.7 1.8L12 17l-1.8-4.7L5.5 10.5l4.7-1.8L12 4zM18.5 16.5v3M17 18h3"/></svg><div><b>Ícones e cores</b><span>por pasta e por sessão</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2"/><path d="M6.500 10h.1M10 10h.1M13.500 10h.1M17 10h.1M7.500 14h9"/></svg><div><b>Atalhos para tudo</b><span>e um atalho próprio para cada sessão</span></div></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg><div><b>Menu completo e botão direito</b><span>o mesmo comando, onde você procurar</span></div></li></ul>
+    </div>
+    <figure class="shot theme-shot"><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem do tema"><img src="img/tema-aurora.webp" width="1440" height="900" alt="Janela do mtsl com o tema Aurora." loading="lazy" decoding="async"></button></figure>
+  </div>
+  <div class="below">
+    <h3>E ainda</h3>
+    <ul class="extras"><li>Salto por bastion SSH</li><li>Wake-on-LAN</li><li>Macros e biblioteca de comandos</li><li>Gravação de sessão</li><li>Teste de conexão e de portas</li><li>Gerador de chaves SSH</li><li>Encaminhamento X11</li><li>Navegador em aba</li><li>Interface em 6 idiomas</li><li>Ferramentas de linha de comando pelo winget</li><li>Atalho do sistema para abrir o mtsl</li><li>Modo portátil</li></ul>
+  </div>
+  </div>
+</section>
+<section class="band accent" id="planos">
+  <div class="wrap">
+  <div class="head">
+    <h2>Teste tudo por 30 dias. Depois, você decide.</h2>
+    <p class="lead">Sem cadastro, sem cartão e sem internet para ativar. Em qualquer modo, o que você guardou continua seu: dá para ver, copiar, exportar e fazer backup.</p>
+  </div>
+  <div class="plans">
+    <article class="plan">
+      <p class="plan-tag">Comece por aqui</p>
+      <h3>Avaliação</h3>
+      <p class="plan-big">30 dias</p>
+      <p class="what">Todos os recursos liberados, uma vez por computador.</p>
+      <ul class="checks"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Todos os tipos de sessão, sem limite</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Senhas, equipe, APIs, bancos de dados e túneis</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Começa no primeiro uso, sem cadastro</span></li></ul>
+      <a class="btn btn-primary btn-big" href="#baixar">Baixar agora</a>
+    </article>
+    <article class="plan">
+      <p class="plan-tag">Depois da avaliação</p>
+      <h3>Modo gratuito</h3>
+      <p class="plan-big">Sem prazo</p>
+      <p class="what">O essencial continua funcionando, sem custo.</p>
+      <ul class="checks"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Até 15 sessões de um único tipo (só SSH ou só RDP, por exemplo)</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cofre e senha mestra</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ver, copiar e exportar o que você já guardou</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Backup e restauração</span></li></ul>
+    </article>
+    <article class="plan plan-full">
+      <p class="plan-tag">Para o dia a dia</p>
+      <h3>Versão completa</h3>
+      <p class="plan-big">Por chave de licença</p>
+      <p class="what">Tudo liberado, sem limite de sessões.</p>
+      <ul class="checks"><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Todos os tipos de sessão, sem limite de quantidade</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Terminal local, importação de sessões, macros e pacotes</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Gerenciador de senhas, com importação e sincronização</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Organização e perfis de acesso</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cliente de API, bancos de dados e túneis</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Área de trabalho remota: RDP, VNC e XDMCP</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Backup automático na nuvem</span></li></ul>
+      <a class="btn btn-primary btn-big" data-pedir href="mailto:contato.tsl@pm.me?subject=Licen%C3%A7a%20do%20mtsl">Pedir a versão completa</a>
+    </article>
+  </div>
+  <div class="split even below">
+    <div class="text">
+      <h3 class="h3-big">Ativar leva um minuto.</h3>
+      <ol class="steps">
+        <li><b>Abra Ajuda → Licença</b><span>e copie o código do computador.</span></li>
+        <li><b>Escreva para <a data-contato href="mailto:contato.tsl@pm.me">contato.tsl@pm.me</a></b><span>com esse código. A chave pode valer só naquela máquina.</span></li>
+        <li><b>Cole a chave e clique em Ativar</b><span>A conferência é feita no próprio computador, sem internet.</span></li>
+      </ol>
+      <p class="note">A chave é assinada pelo autor e traz o titular e a validade. Removê-la de um computador não a invalida: guarde-a para ativar de novo. Os termos completos estão na <a href="licenca.html">licença de uso</a>.</p>
+    </div>
+    <figure class="shot plan-shot"><button class="zoom" type="button" data-zoom aria-label="Ampliar a imagem: Janela Licença do mtsl: avaliação completa com 30 dias restantes, a comparação entre Modo gratuito e Versão completa, o código do computador e o campo da chave de licença."><img src="img/licenca.webp" width="1568" height="1608" alt="Janela Licença do mtsl: avaliação completa com 30 dias restantes, a comparação entre Modo gratuito e Versão completa, o código do computador e o campo da chave de licença." loading="lazy" decoding="async"></button><figcaption><b>Ajuda → Licença.</b> A situação do computador, o que cada modo libera e onde colar a chave.</figcaption></figure>
+  </div>
+  </div>
+</section>
+<section class="band paper" id="baixar">
+  <div class="wrap">
+  <div class="head">
+    <h2>Instale em um minuto.</h2>
+    <p class="lead">Para Windows 10 e 11, 64 bits. A avaliação de 30 dias começa no primeiro uso, e suas sessões e preferências continuam no lugar a cada atualização.</p>
+  </div>
+  <div class="options">
+      <article class="opt" data-pacote="instalador">
+        <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>
+        <h3>Instalador</h3>
+        <p class="what">Atalho no menu Iniciar e remoção pelo Windows.</p>
+        <a class="btn btn-primary btn-big" data-baixar data-rotulo="Baixar o instalador" aria-disabled="true" tabindex="-1" rel="noopener"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg><span data-rotulo>Disponível em breve</span></a>
+        <p class="file"><span class="mono" data-arquivo>mtsl-0.29.0-instalador.exe</span><span data-tamanho></span></p>
+        <div class="hash" hidden>
+          <span class="label">SHA-256</span>
+          <code data-sha></code>
+          <button class="copy" type="button" data-copiar="[data-sha]">Copiar</button>
+        </div>
+      </article>
+      <article class="opt" data-pacote="portatil">
+        <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+        <h3>Portátil</h3>
+        <p class="what">Um executável só. Leve no pendrive, com os dados ao lado.</p>
+        <a class="btn btn-primary btn-big" data-baixar data-rotulo="Baixar a versão portátil" aria-disabled="true" tabindex="-1" rel="noopener"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg><span data-rotulo>Disponível em breve</span></a>
+        <p class="file"><span class="mono" data-arquivo>mtsl-0.29.0-portatil.exe</span><span data-tamanho></span></p>
+        <div class="hash" hidden>
+          <span class="label">SHA-256</span>
+          <code data-sha></code>
+          <button class="copy" type="button" data-copiar="[data-sha]">Copiar</button>
+        </div>
+      </article>
+  </div>
+  <p class="note soon-note" data-em-breve>Os arquivos da versão <span data-versao>0.29.0</span> estão a caminho. Para receber o instalador agora, escreva para <a data-contato href="mailto:contato.tsl@pm.me">contato.tsl@pm.me</a>.</p>
+  <noscript><p class="note soon-note">Ative o JavaScript do navegador para ver os links de download e o SHA-256 dos arquivos.</p></noscript>
+  <div class="verify" data-conferir hidden>
+    <div>
+      <h3>Confira o arquivo antes de abrir</h3>
+      <p>No PowerShell, na pasta em que o arquivo foi salvo:</p>
+      <pre><code data-comando>Get-FileHash .\mtsl-0.29.0-instalador.exe</code></pre>
+      <p>O valor mostrado em Hash precisa ser igual ao SHA-256 publicado acima. Se for diferente, não abra o arquivo.</p>
+    </div>
+    <div>
+      <h3>O Windows pode pedir confirmação</h3>
+      <p>O instalador ainda não tem assinatura digital. Por isso o Windows pode mostrar a tela “O Windows protegeu o computador” na primeira vez.</p>
+      <p>Depois de conferir o SHA-256, escolha Mais informações e, em seguida, Executar assim mesmo.</p>
+    </div>
+  </div>
+  </div>
+</section>
+<section class="band" id="duvidas">
+  <div class="wrap">
+  <div class="head">
+    <h2>Dúvidas comuns</h2>
+  </div>
+  <div class="faq">
+    <details><summary>O mtsl é gratuito?</summary><p>Nos primeiros 30 dias, tudo fica liberado, sem cadastro. Depois, o modo gratuito continua sem prazo, com até 15 sessões de um único tipo, o cofre com senha mestra e o backup.</p><p>Os demais recursos fazem parte da versão completa, ativada por chave de licença. Os termos estão na <a href="licenca.html">licença de uso</a>.</p></details>
+    <details><summary>O que acontece com os meus dados quando a avaliação termina?</summary><p>Nada se perde. O que você guardou continua no seu computador, e você pode ver, copiar, exportar e fazer backup em qualquer modo.</p></details>
+    <details><summary>Como ativo a versão completa?</summary><p>Em Ajuda → Licença, copie o código do computador e envie para <a data-contato href="mailto:contato.tsl@pm.me">contato.tsl@pm.me</a>. Quando a chave chegar, cole no mesmo lugar e clique em Ativar.</p><p>A conferência da chave é feita no próprio computador: não precisa de internet nem de conta.</p></details>
+    <details><summary>O mtsl se conecta a algum servidor para conferir a licença?</summary><p>Não. Para contar a avaliação e conferir a chave, ele grava no próprio computador a data do primeiro uso e um código calculado a partir do identificador da máquina. Esses registros não têm dados pessoais e não são enviados a lugar nenhum.</p></details>
+    <details><summary>Dá para usar em equipe?</summary><p>Sim. Em Organização, o dono monta perfis e libera cofres, pastas de sessões e coleções de API para cada um. A equipe sincroniza por uma pasta compartilhada, na nuvem ou na rede, que só guarda um arquivo cifrado.</p><p>Tirar um acesso troca as chaves na sincronização seguinte. O que a pessoa já tinha copiado antes não pode ser apagado à distância: troque as senhas mais sensíveis.</p></details>
+    <details><summary>Minhas senhas e sessões vão para algum servidor?</summary><p>Não. O mtsl não tem servidores. As sessões e o cofre ficam no seu computador, e o cofre é cifrado com Argon2id e AES-256-GCM.</p><p>O backup e a sincronização na nuvem são opcionais, saem do computador já cifrados e usam a sua própria conta.</p></details>
+    <details><summary>Posso trazer as sessões que já tenho?</summary><p>Sim. O mtsl importa sessões do MobaXterm, PuTTY, KiTTY, mRemoteNG e do arquivo ~/.ssh/config.</p><p>As senhas não vêm junto: você informa de novo na primeira conexão e elas passam a ficar no cofre.</p></details>
+    <details><summary>Preciso instalar algo no servidor?</summary><p>Não. Arquivos, editor e monitor usam a própria conexão SSH.</p></details>
+    <details><summary>Quais bancos de dados a IDE atende?</summary><p>PostgreSQL, MySQL/MariaDB e SQLite. O suporte a SQL Server e Oracle já existe, mas ainda está em validação.</p></details>
+    <details><summary>Por que o Windows mostra um aviso ao abrir o instalador?</summary><p>O instalador ainda não tem assinatura digital, e o Windows avisa sobre programas que ele ainda não conhece. Confira o SHA-256 do arquivo com o valor publicado na seção Baixar antes de continuar.</p></details>
+    <details><summary>Funciona em Linux ou macOS?</summary><p>Por enquanto, só em Windows 10 e 11 de 64 bits.</p></details>
+    <details><summary>Em quais idiomas?</summary><p>Português do Brasil no programa inteiro. Os menus, as barras e a tela de Senhas também estão em inglês, espanhol, francês, alemão e italiano, seguindo o idioma do sistema.</p></details>
+    <details><summary>Como sugiro um recurso ou relato um problema?</summary><p>Abra uma issue no GitHub: <a href="https://github.com/tsleite/mtsl/issues/new?template=ideia.md" rel="noopener">sugerir um recurso</a> ou <a href="https://github.com/tsleite/mtsl/issues/new?template=problema.md" rel="noopener">relatar um problema</a>. Se preferir, escreva para <a data-contato href="mailto:contato.tsl@pm.me">contato.tsl@pm.me</a>.</p><p>Falhas de segurança não vão em issue pública: siga a <a href="https://github.com/tsleite/mtsl/blob/main/SECURITY.md" rel="noopener">política de segurança</a>.</p></details>
+    <details><summary>Como atualizo?</summary><p>Baixe a versão nova e instale por cima. Sessões, preferências e o cofre continuam no lugar.</p></details>
+  </div>
+  </div>
+</section>
+<section class="band accent final" aria-labelledby="fim">
+  <div class="wrap">
+    <h2 class="mega" id="fim"><span>Uma janela.</span> <span>Trinta dias.</span> <span>Tudo liberado.</span></h2>
+    <p class="lead">Baixe, abra e traga as sessões que você já tem. Sem cadastro e sem cartão. Faltou algo? <a href="https://github.com/tsleite/mtsl/issues/new?template=ideia.md" rel="noopener">Conte o que falta</a>: é assim que o mtsl evolui.</p>
+    <p class="actions">
+      <a class="btn btn-dark btn-big" href="#baixar"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>Baixar para Windows</a>
+      <a class="btn btn-line btn-big" href="#planos">Ver os planos</a>
+    </p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 338" role="img" aria-label="mtsl"><g fill="none" stroke="currentColor" stroke-width="64"><path d="M32 330V94"/><path d="M32 194A68 68 0 0 1 168 194V330"/><path d="M168 194A68 68 0 0 1 304 194V204"/></g><rect x="272" y="218" width="64" height="112" class="mark-cur"/><path fill="currentColor" d="M469.99361824604773 335.37381404174573Q446.38621637988587 335.37381404174573 431.6147845070774 327.5822038910647Q416.84335263426885 319.79059374038366 410.03646138293465 305.3662147014146Q403.22957013160044 290.9418356624455 403.22957013160044 271.3905009746099V143.0872744826257H370.025722935711V94.16899343075292H405.1672897191835L417.5918232399327 26.485359410859587H467.2898134796171V94.16899343075292H515.3705641356999V143.0872744826257H467.2898134796171V261.42988640443195Q467.2898134796171 273.56225947704894 472.58963271574004 280.008896233461Q477.88945195186295 286.45553298987295 491.43299187338107 286.45553298987295H515.3705641356999V327.90653907732445Q510.01853614989 329.87927599672577 501.978422750445 331.5860506285979Q493.938309351 333.29282526047 485.433249016075 334.3333196511079Q476.92818868115006 335.37381404174573 469.99361824604773 335.37381404174573Z M663.9764119730502 335.37381404174573Q638.9625360092582 335.37381404174573 618.1468048588827 330.320487798052Q597.3310737085071 325.26716155435827 582.1212095014284 315.83689277945706Q566.9113452943498 306.40662400455585 558.59592607804 292.88017658026894Q550.2805068617301 279.353729155982 550.2805068617301 262.04377569622966Q550.2805068617301 259.99940417998204 550.455736363183 258.25681224968673Q550.6309658646358 256.5142203193914 550.8124314367884 255.25565350146178H613.7199353522549Q613.6225765183483 256.18790644011415 613.5805231492252 257.2533251012073Q613.5384697801021 258.3187437623004 613.5384697801021 259.2143794359247Q613.9021808786681 270.23765287883367 621.1618340835398 277.0390071569177Q628.4214872884116 283.8403614350017 640.2149723301123 286.8239915049732Q652.008457371813 289.80762157494473 665.3922800345936 289.80762157494473Q677.1008163982369 289.80762157494473 688.4429850262754 287.769486129397Q699.7851536543138 285.73135068384926 707.364535522755 280.5717424762769Q714.9439173911961 275.41213426870456 714.9439173911961 266.13260267513755Q714.9439173911961 255.31883808444528 705.5557358309032 249.81849397054435Q696.1675542706104 244.3181498566434 680.4071711712363 240.87385984367393Q664.6467880718621 237.42956983070445 645.5239473839185 233.40156836708763Q628.978096512961 229.83149781399027 613.0844622699992 225.02817469054878Q597.1908280270375 220.22485156710732 584.463437396729 212.4978503858568Q571.7360467664205 204.7708492046063 564.0666585419842 192.43131398905837Q556.3972703175481 180.09177877351047 556.3972703175481 161.66500780568856Q556.3972703175481 142.59802037624524 564.7870635730717 128.91267258256843Q573.1768568285954 115.22732478889162 588.0985635101681 106.39751813714825Q603.0202701917409 97.56771148540489 623.2191900745515 93.27762473726634Q643.418109957362 88.98753798912779 667.0363632119357 88.98753798912779Q689.0712748580459 88.98753798912779 708.0061814089428 93.26594215258248Q726.9410879598397 97.54434631603718 741.3725334583469 105.85934708150107Q755.803978956854 114.17434784696496 763.9270299705879 126.4850713791612Q772.0500809843219 138.79579491135743 772.0500809843219 154.50997464593493Q772.0500809843219 157.0029439532553 771.9169048519921 159.59989814231244Q771.7837287196623 162.1968523313696 771.6022631475097 162.99434921682672H709.1558291645158V160.0145857399736Q709.1558291645158 151.68989230016604 703.4864935683796 146.09920537731904Q697.8171579722434 140.50851845447207 688.0053433898051 137.4349451551401Q678.1935288073668 134.36137185580816 665.0620663840132 134.36137185580816Q657.0060826616902 134.36137185580816 648.9384191106348 135.5595670696454Q640.8707555595793 136.75776228348263 634.4015955736108 139.2927849599261Q627.9324355876423 141.82780763636956 623.9834966838246 145.70550386898884Q620.0345577800069 149.58320010160813 620.0345577800069 155.2926611420778Q620.0345577800069 163.46546909637198 627.5558839977579 168.02734421326494Q635.0772102155088 172.5892193301579 647.6529990965093 175.58569150631524Q660.2287879775099 178.58216368247255 675.0463835240768 182.03151023229566Q692.8110657457609 185.8951963758559 711.1131925930108 190.12841855812343Q729.4153194402608 194.36164074039098 744.7653884966867 201.6322489587813Q760.1154575531125 208.9028571771716 769.4815073357134 222.18670748329706Q778.8475571183144 235.47055778942251 778.8475571183144 257.7018524453581Q778.8475571183144 279.33266382470754 770.2759083135078 294.3602855949746Q761.7042595087012 309.3879073652416 746.2385556902559 318.35050017218435Q730.7728518718108 327.31309297912713 709.7694190785826 331.34345351043646Q688.7659862853544 335.37381404174573 663.9764119730502 335.37381404174573Z M829.0311289923919 330.0V5.948879578760511H893.0913723404086V330.0Z"/></svg>
+    <div class="legal">
+      <p><b>Criado por Tiago Silva Leite.</b> Contato: <a data-contato href="mailto:contato.tsl@pm.me">contato.tsl@pm.me</a></p>
+      <p data-fonte hidden><a href="#" rel="noopener">Código-fonte</a></p>
+      <p>As telas desta página são de demonstração, com dados fictícios.</p>
+      <p>O mtsl é um projeto independente. Os nomes de outros programas e serviços aparecem só para indicar compatibilidade e pertencem aos respectivos donos.</p>
+      <p>Este site não usa cookies, não tem rastreadores e não carrega nada de outros endereços.</p>
+      <p class="links-doc"><a href="licenca.html">Licença de uso</a> · <a href="apresentacao/mtsl-0.29.0-apresentacao.pdf">Apresentação (PDF)</a> · <a href="https://github.com/tsleite/mtsl/tree/main/docs" rel="noopener">Documentação</a> · <a href="https://github.com/tsleite/mtsl/blob/main/PRIVACIDADE.md" rel="noopener">Privacidade (LGPD)</a> · <a href="https://github.com/tsleite/mtsl/blob/main/SECURITY.md" rel="noopener">Segurança</a> · <a href="https://github.com/tsleite/mtsl/issues" rel="noopener">Sugestões e problemas</a></p>
+    </div>
+  </div>
+</footer>
+<dialog class="zoomed" id="ampliar" aria-label="Imagem ampliada">
+  <button class="close" type="button" aria-label="Fechar">×</button>
+  <img src="" alt="">
+</dialog>
+</body>
+</html>
